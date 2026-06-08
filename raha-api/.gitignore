@@ -1,0 +1,5 @@
+node_modules
+.vscode
+public/uploads
+logs
+qr_codes/*

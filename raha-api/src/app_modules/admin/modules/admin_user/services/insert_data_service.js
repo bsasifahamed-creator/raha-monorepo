@@ -1,0 +1,1 @@
+module.exports = require("../../../../../core/services/admin/admins/insert_data_service");

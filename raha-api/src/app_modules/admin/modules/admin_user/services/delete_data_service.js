@@ -1,0 +1,1 @@
+module.exports = require("../../../../../core/services/admin/admins/delete_data_service");

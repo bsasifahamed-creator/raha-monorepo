@@ -1,0 +1,22 @@
+.primaryButton {
+  background: linear-gradient(180deg, #AF5BBC 0%, #543B95 100%)
+      padding-box,
+    linear-gradient(180deg, #5B3E98 0%, #A959BA 100%) border-box;
+}
+.primaryButton:hover:not(:disabled) {
+  background: linear-gradient(180deg, #AF5BBC 0%, #543B95 100%)
+      padding-box,
+    linear-gradient(180deg, #5B3E98 0%, #A959BA 100%) border-box;
+}
+.secondaryButton {
+  background: linear-gradient(180deg, #2C2C2C 0%, #4B4B4B 100%)
+      padding-box,
+    linear-gradient(180deg, #4E4E4E 0%, #313131 100%) border-box;
+}
+.secondaryButton:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2C2C2C 0%, #2C2C2C 100%)
+      padding-box,
+    linear-gradient(180deg, #4E4E4E 0%, #313131 100%) border-box;
+}
+
+

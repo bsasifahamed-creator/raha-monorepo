@@ -1,0 +1,9 @@
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL
+export default Object.freeze({
+  API_BASE_PATH: `${API_BASE_URL}/api/v1/admin`,
+  TOKEN_VALID_KEY_NAME: 'Tokenvalid',
+  LOGIN_TOKEN_VALID:
+    'JHGF@LK78mnX4R5T@2M9CsdF8NopQZa&0mQQRZxJGtBi7O%28bWUPcR6Ex406*hk6SU&*F5Tzw1bwv*r2fqjStS7BcUjzpUyeAye0I&yTeqG@MLmXPGHrU2?ZopYxmkxgspWnl58OOYBD#fPdVAVUCrcqIe%cQq#X@XUvhXc7DU87f5bbG@YUnJV4FxnEWq63X?ObNtIbeZlSbS5vAIe2KZB2KAS&r&p#3VMJdJG1uh&MXRa!0e4gSP6dxrohQ9',
+  ACCESS_TOKEN_KEY_NAME: 'Authorization',
+  API_IMAGE_BASE_URL: API_BASE_URL
+})

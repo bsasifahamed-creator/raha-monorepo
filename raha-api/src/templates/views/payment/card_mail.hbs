@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <!-- fav-icon  -->
+    <link rel="shortcut icon" href="cid:logo" type="image/x-icon" />
+    <!-- font   -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Congratulations on your Raha Plan</title>
+    <style>
+      .body-div {
+        margin: 0;
+        padding: 0 18px;
+        font-family: 'Roboto', Helvetica, sans-serif;
+        font-weight: 400;
+      }
+
+      .general-regular {
+        font-family: 'Roboto', Helvetica, sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      .general-medium {
+        font-family: 'Roboto', Helvetica, sans-serif;
+        font-weight: 500;
+        font-style: normal;
+      }
+
+      .general-semibold {
+        font-family: 'Roboto', Helvetica, sans-serif;
+        font-weight: 700;
+        font-style: normal;
+      }
+
+      .fs-24 {
+        font-size: 24px;
+      }
+
+      .fs-16 {
+        font-size: 16px;
+      }
+
+      .fs-40 {
+        font-size: 40px;
+      }
+
+      .fs-14 {
+        font-size: 14px;
+      }
+
+      .fs-18 {
+        font-size: 18px;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .letter-spacing-34 {
+        letter-spacing: 34px;
+      }
+
+      p {
+        line-height: 1.5;
+      }
+
+      /* table  */
+      .innerDataTable {
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      .innerDataTable td,
+      .innerDataTable th {
+        text-align: left;
+        padding: 16px;
+        font-size: 16px;
+        min-width: 100px;
+      }
+
+      .innerDataTable tr {
+        border-bottom: 1px solid #3b5061;
+      }
+
+      .innerDataTable tr:last-child {
+        border-bottom: 0;
+      }
+
+      .innerDataTable th {
+        font-family: 'Roboto', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        color: white;
+      }
+
+      .innerDataTable td {
+        font-family: 'Roboto', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        color: #fff7d8;
+      }
+
+      .content-div {
+        padding: 24px;
+      }
+
+      /* scrollbar  */
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background-color: #4f4f4f;
+        border-radius: 6px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background-color: #ffffff00;
+      }
+
+      .no-border {
+        border: 0;
+      }
+
+      .mainDivPadding {
+        padding: 24px;
+      }
+
+      /* responsive  */
+      @media (max-width: 767.98px) {
+        .fs-40 {
+          font-size: 28px;
+        }
+
+        .letter-spacing-34 {
+          letter-spacing: 24px;
+        }
+
+        .content-div {
+          padding: 16px;
+        }
+
+        .mainDivPadding {
+          padding: 16px;
+        }
+      }
+
+      @media (max-width: 360.98px) {
+        .fs-40 {
+          font-size: 26px;
+        }
+
+        .letter-spacing-34 {
+          letter-spacing: 18px;
+        }
+
+        .mainDivPadding {
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="body-div">
+      <div
+        style="
+          margin-top: 38px;
+          margin-bottom: 38px;
+          border: 1px solid #000000;
+          border-radius: 18px;
+        "
+        class="container"
+      >
+        <div
+          style="border-radius: 18px; background: linear-gradient(180deg, #000000 0%, #2a1933 100%)"
+          class="mainDivPadding"
+        >
+          <div style="padding-bottom: 16px" class="text-center">
+            <img style="width: 160px" src="cid:logo" alt="Logo" />
+          </div>
+          <!-- heading -->
+          <div style="margin-bottom: 24px" class="text-center">
+            <h2
+              style="margin-bottom: 12px; color: #ffffff"
+              class="general-semibold fs-40 text-center"
+            >
+              Congratulations..!
+            </h2>
+            <h4
+              style="margin-top: 4px; color: #9a9a9a; line-height: 1.5"
+              class="general-regular fs-14 text-center"
+            >
+              We’re delighted to share your Raha Lifestyle Card for the <strong>{{planName}}</strong> plan, offering exclusive benefits,
+              special privileges, and personalized lifestyle services. More than just a card, it’s
+              your key to convenience, comfort, and elevated experiences.
+            </h4>
+          </div>
+
+          <!-- content -->
+          <div
+            class="content-div"
+            style="background-color: #240035; border-radius: 14px; border: 1px"
+          >
+            <img style="width: 100%" src="{{#if cardImageUrl}}{{cardImageUrl}}{{else}}cid:planCard{{/if}}" alt="{{planName}} Card" />
+          </div>
+          <!-- footer -->
+          <div style="margin-top: 24px">
+            <h4 style="color: #ffffff; margin: 0px" class="general-medium fs-14 text-center">
+              Thank You, Team
+              <span style="color: #d180ff">Raha</span>
+            </h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

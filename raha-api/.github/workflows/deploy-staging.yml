@@ -1,0 +1,129 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches: [staging]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get changed files and prepare deployment
+        id: prepare
+        run: |
+          # Get added and modified files (for deployment)
+          added_modified_files=$(git diff --name-only --diff-filter=AM ${{ github.event.before }} ${{ github.sha }})
+
+          # Get deleted files (for removal)
+          deleted_files=$(git diff --name-only --diff-filter=D ${{ github.event.before }} ${{ github.sha }})
+
+          echo "Added/Modified files:"
+          echo "$added_modified_files"
+          echo "Deleted files:"
+          echo "$deleted_files"
+
+          # Prepare files for deployment
+          if [ -z "$added_modified_files" ]; then
+            echo "No added/modified files detected. Deploying src folder."
+            deploy_files="src package.json package-lock.json"
+          else
+            deploy_files="$added_modified_files"
+          fi
+
+          echo "files_to_deploy<<EOF" >> $GITHUB_OUTPUT
+          echo "$deploy_files" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+          echo "files_to_delete<<EOF" >> $GITHUB_OUTPUT
+          echo "$deleted_files" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+          # Create tar archive with files to deploy
+          if [ -n "$deploy_files" ]; then
+            echo "Creating tar archive..."
+            # Use printf to handle multi-line input properly with null-terminated strings
+            printf '%s\0' $deploy_files | tar -czf deploy.tar.gz --null -T -
+            echo "Created deploy.tar.gz with files:"
+            echo "$deploy_files"
+          else
+            echo "No files to deploy"
+            touch deploy.tar.gz  # Create empty archive
+          fi
+
+          # Create list of deleted files for server cleanup
+          if [ -n "$deleted_files" ]; then
+            echo "$deleted_files" > deleted_files.txt
+            echo "Created deleted_files.txt"
+          else
+            touch deleted_files.txt  # Create empty file
+          fi
+
+      - name: Copy deployment files to server
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          port: ${{ secrets.STAGING_PORT }}
+          username: ${{ secrets.STAGING_USER }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          source: 'deploy.tar.gz,deleted_files.txt'
+          target: ${{ vars.STAGING_PROJECT_PATH }}
+
+      - name: Deploy and cleanup on server
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USER }}
+          password: ${{ secrets.STAGING_PASSWORD }}
+          port: ${{ secrets.STAGING_PORT }}
+          script: |
+            cd ${{ vars.STAGING_PROJECT_PATH }}
+
+            # Extract new/updated files
+            if [ -f deploy.tar.gz ] && [ -s deploy.tar.gz ]; then
+              echo "Extracting updated files..."
+              tar -xzf deploy.tar.gz
+              echo "Files extracted successfully"
+            else
+              echo "No files to extract"
+            fi
+
+            # Remove deleted files
+            if [ -f deleted_files.txt ] && [ -s deleted_files.txt ]; then
+              echo "Removing deleted files..."
+              while IFS= read -r file; do
+                if [ -n "$file" ]; then
+                  if [ -f "$file" ] || [ -d "$file" ]; then
+                    echo "Removing: $file"
+                    rm -rf "$file"
+                  else
+                    echo "File already doesn't exist: $file"
+                  fi
+                fi
+              done < deleted_files.txt
+              echo "Deleted files cleanup completed"
+            else
+              echo "No files to delete"
+            fi
+
+            # Cleanup temporary files
+            rm -f deploy.tar.gz deleted_files.txt
+
+            # Install dependencies and restart application
+            echo "Installing dependencies..."
+            npm ci
+
+            echo "Restarting application..."
+            pm2 restart ${{ vars.STAGING_PM2_NAME }} || pm2 start npm --name "${{ vars.STAGING_PM2_NAME }}" -- start
+
+            # Verify deployment
+            sleep 5  # Give PM2 time to start
+            if pm2 show ${{ vars.STAGING_PM2_NAME }} | grep -q "online"; then
+              echo "Deployment successful"
+            else
+              echo "Deployment failed"
+              exit 1
+            fi

@@ -1,0 +1,1 @@
+module.exports = require('../../../../../core/services/admin/admins/list_data_service')

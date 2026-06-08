@@ -1,0 +1,1 @@
+module.exports = require("../../../../../core/services/admin/usergroups/update_permission_modules_service");

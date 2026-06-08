@@ -1,0 +1,43 @@
+{
+  "env": {
+    "node": true,
+    "es2021": true
+  },
+  "extends": ["eslint:recommended", "plugin:prettier/recommended"],
+  "parserOptions": {
+    "ecmaVersion": 2022
+  },
+  "rules": {
+    // Disable semicolons
+    "semi": ["warn", "never"],
+
+    // Handle async returns
+    "consistent-return": "off",
+    "require-await": "warn",
+
+    // Formatting
+    "no-trailing-spaces": "error",
+    "no-multiple-empty-lines": ["warn", { "max": 1 }],
+
+    // Object formatting
+    "object-curly-spacing": ["error", "always"],
+    "object-curly-newline": [
+      "error",
+      {
+        "multiline": true,
+        "consistent": true
+      }
+    ],
+
+    // Modern JS
+    // "arrow-parens": ["error", "avoid"],
+    "arrow-body-style": ["warn", "as-needed"],
+
+    // No undefined variables
+    "no-undef": "error",
+    "no-unused-vars": "warn",
+
+    // Prettier
+    "prettier/prettier": "warn"
+  }
+}
